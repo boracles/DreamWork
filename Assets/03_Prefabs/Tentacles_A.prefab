@@ -1,0 +1,309 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &976168034229576055
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7875876246983096605}
+  m_Layer: 0
+  m_Name: Tentacles_A
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7875876246983096605
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 976168034229576055}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2.131979, y: 2.131979, z: 4.04474}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1964768791172086452}
+  - {fileID: 6154160193831371234}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &138843619327828968
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7875876246983096605}
+    m_Modifications:
+    - target: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_RootOrder
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.69
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105213291776914505, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      propertyPath: m_Name
+      value: VFX_Goo_Tentacle_Arm_03
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8389760743266570407, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 8825031256022004407}
+  m_SourcePrefab: {fileID: 100100000, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+--- !u!4 &1964768791172086452 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1921074717688109404, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+  m_PrefabInstance: {fileID: 138843619327828968}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7963440599633826458 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8029520669702386034, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+  m_PrefabInstance: {fileID: 138843619327828968}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8467663919877894991 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8389760743266570407, guid: fe4ef652710e8674e947c3f28c944803, type: 3}
+  m_PrefabInstance: {fileID: 138843619327828968}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8825031256022004407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8467663919877894991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b26fbf35b5d653946956278ef42092a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WPOCollapseLerpController
+  targetRenderer: {fileID: 7963440599633826458}
+  collapseLerpProperty: _WPOCollapseLerp
+  wpoMaxProperty: _WPOMax
+  wpoIntensityProperty: _WPOIntensity1
+  duration: 1
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  collapseStart: 0
+  collapseEnd: 1
+  wpoMaxStart: -0.9
+  wpoMaxEnd: 0.5
+  wpoIntensityStart: 0.1
+  wpoIntensityEnd: 0.35
+  useInstancedMaterial: 1
+  resetValuesOnStart: 1
+  ignoreIfAlreadyRunning: 1
+--- !u!1001 &5750814493578074302
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7875876246983096605}
+    m_Modifications:
+    - target: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_RootOrder
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.867105
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.7852168
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.44000006
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.59940773
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.3751138
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.59940773
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.37511387
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -64.077
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105213291776914505, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_Name
+      value: VFX_Goo_Tentacle_Arm_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 8029520669702386034, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d52dff24056d0c44e8d8fc71dabc031d, type: 2}
+    - target: {fileID: 9161933927401359901, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9161933927401359901, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9161933927401359901, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.268
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8389760743266570407, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 2423026389980752012}
+  m_SourcePrefab: {fileID: 100100000, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+--- !u!23 &2350995355357145548 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8029520669702386034, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+  m_PrefabInstance: {fileID: 5750814493578074302}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4296598567093028889 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8389760743266570407, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+  m_PrefabInstance: {fileID: 5750814493578074302}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2423026389980752012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4296598567093028889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b26fbf35b5d653946956278ef42092a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WPOCollapseLerpController
+  targetRenderer: {fileID: 2350995355357145548}
+  collapseLerpProperty: _WPOCollapseLerp
+  wpoMaxProperty: _WPOMax
+  wpoIntensityProperty: _WPOIntensity1
+  duration: 1
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  collapseStart: 0
+  collapseEnd: 1
+  wpoMaxStart: -0.9
+  wpoMaxEnd: 0.5
+  wpoIntensityStart: 0.1
+  wpoIntensityEnd: 0.35
+  useInstancedMaterial: 1
+  resetValuesOnStart: 1
+  ignoreIfAlreadyRunning: 1
+--- !u!4 &6154160193831371234 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1921074717688109404, guid: 58220b17d6392774e8ff687800b93aef, type: 3}
+  m_PrefabInstance: {fileID: 5750814493578074302}
+  m_PrefabAsset: {fileID: 0}
