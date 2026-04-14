@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 12193d3ce796c6946b4c8d45e9a5f1b5
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 318051
+  packageName: Black Hole Tornado
+  packageVersion: 1.0
+  assetPath: Assets/Black Hole Tornado/Prefabs/FastProceduralTornado.prefab
+  uploadId: 750967

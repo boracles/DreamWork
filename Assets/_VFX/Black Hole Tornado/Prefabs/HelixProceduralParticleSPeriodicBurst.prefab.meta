@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 6ae0fa770e7f2a349af3ae5bea366056
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 318051
+  packageName: Black Hole Tornado
+  packageVersion: 1.0
+  assetPath: Assets/Black Hole Tornado/Prefabs/HelixProceduralParticleSPeriodicBurst.prefab
+  uploadId: 750967

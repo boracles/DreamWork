@@ -1,0 +1,21 @@
+fileFormatVersion: 2
+guid: d9be8872eeacf864e82e6b6098912170
+VisualEffectImporter:
+  externalObjects: {}
+  serializedVersion: 1
+  template:
+    name: 
+    category: 
+    description: 
+    icon: {instanceID: 0}
+    thumbnail: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 318051
+  packageName: Black Hole Tornado
+  packageVersion: 1.0
+  assetPath: Assets/Black Hole Tornado/VFX/helixProceduralParticleBurst.vfx
+  uploadId: 750967

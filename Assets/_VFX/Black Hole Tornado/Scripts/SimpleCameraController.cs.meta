@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 1fc46f78aed11894aa11de2f412fd1b5
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 318051
+  packageName: Black Hole Tornado
+  packageVersion: 1.0
+  assetPath: Assets/Black Hole Tornado/Scripts/SimpleCameraController.cs
+  uploadId: 750967

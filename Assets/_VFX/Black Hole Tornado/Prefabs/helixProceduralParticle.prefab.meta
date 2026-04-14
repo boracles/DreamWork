@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: b544cab9f429f0044be3c12f1d7bc8bd
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 318051
+  packageName: Black Hole Tornado
+  packageVersion: 1.0
+  assetPath: Assets/Black Hole Tornado/Prefabs/helixProceduralParticle.prefab
+  uploadId: 750967
