@@ -155,10 +155,10 @@ MonoBehaviour:
     m_RotationOrder: 4
   collapseStart: 0
   collapseEnd: 1
-  wpoMaxStart: -0.9
-  wpoMaxEnd: 0.5
-  wpoIntensityStart: 0.1
-  wpoIntensityEnd: 0.35
+  wpoMaxStart: -0.5
+  wpoMaxEnd: 0.1
+  wpoIntensityStart: -0.9
+  wpoIntensityEnd: 0.1
   useInstancedMaterial: 1
   resetValuesOnStart: 1
   ignoreIfAlreadyRunning: 1
@@ -295,10 +295,10 @@ MonoBehaviour:
     m_RotationOrder: 4
   collapseStart: 0
   collapseEnd: 1
-  wpoMaxStart: -0.9
-  wpoMaxEnd: 0.5
-  wpoIntensityStart: 0.1
-  wpoIntensityEnd: 0.35
+  wpoMaxStart: -0.5
+  wpoMaxEnd: 0.1
+  wpoIntensityStart: -0.9
+  wpoIntensityEnd: 0.1
   useInstancedMaterial: 1
   resetValuesOnStart: 1
   ignoreIfAlreadyRunning: 1

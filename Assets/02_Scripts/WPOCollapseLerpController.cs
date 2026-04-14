@@ -5,6 +5,9 @@ using System.Collections;
 [RequireComponent(typeof(Renderer))]
 public class WPOCollapseLerpController : MonoBehaviour
 {
+    [Header("Tentacle")]
+    [SerializeField] private int tentacleNumber = 1; // 1~5
+
     [Header("Target")]
     [SerializeField] private Renderer targetRenderer;
 
@@ -65,9 +68,25 @@ public class WPOCollapseLerpController : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (WasMyNumberKeyPressed())
         {
             PlayCollapse();
+        }
+    }
+
+    private bool WasMyNumberKeyPressed()
+    {
+        if (Keyboard.current == null)
+            return false;
+
+        switch (tentacleNumber)
+        {
+            case 1: return Keyboard.current.digit1Key.wasPressedThisFrame;
+            case 2: return Keyboard.current.digit2Key.wasPressedThisFrame;
+            case 3: return Keyboard.current.digit3Key.wasPressedThisFrame;
+            case 4: return Keyboard.current.digit4Key.wasPressedThisFrame;
+            case 5: return Keyboard.current.digit5Key.wasPressedThisFrame;
+            default: return false;
         }
     }
 
