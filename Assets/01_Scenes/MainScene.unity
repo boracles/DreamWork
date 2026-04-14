@@ -6227,7 +6227,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4294967263
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -11598,6 +11598,10 @@ PrefabInstance:
     - target: {fileID: 3887819867191740197, guid: 8d8b50752af2ea347aab6ca42fb61c76, type: 3}
       propertyPath: m_Name
       value: AvatarSdkManagerStyle2Meta
+      objectReference: {fileID: 0}
+    - target: {fileID: 3887819867191740197, guid: 8d8b50752af2ea347aab6ca42fb61c76, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3887819867191740198, guid: 8d8b50752af2ea347aab6ca42fb61c76, type: 3}
       propertyPath: _skinningType
@@ -17579,7 +17583,7 @@ GameObject:
   - component: {fileID: 439025053}
   - component: {fileID: 439025052}
   - component: {fileID: 439025051}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Button (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22691,7 +22695,7 @@ GameObject:
   - component: {fileID: 572162410}
   - component: {fileID: 572162409}
   - component: {fileID: 572162408}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Button (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22854,7 +22858,7 @@ GameObject:
   - component: {fileID: 596139387}
   - component: {fileID: 596139386}
   - component: {fileID: 596139385}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53002,7 +53006,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1165554209
 Transform:
   m_ObjectHideFlags: 0
@@ -57959,7 +57963,7 @@ GameObject:
   - component: {fileID: 1247794077}
   - component: {fileID: 1247794076}
   - component: {fileID: 1247794075}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Button (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63835,7 +63839,7 @@ GameObject:
   - component: {fileID: 1425493911}
   - component: {fileID: 1425493910}
   - component: {fileID: 1425493909}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Button (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105055,7 +105059,7 @@ GameObject:
   - component: {fileID: 698551297279499604}
   - component: {fileID: 698551297279499611}
   - component: {fileID: 698551297279499610}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: CanvasRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105466,7 +105470,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &3778921117673229406
 MonoBehaviour:
   m_ObjectHideFlags: 0
