@@ -2,17 +2,15 @@ fileFormatVersion: 2
 guid: bdec76083a39a714aa7f996f954d5c23
 ShaderImporter:
   externalObjects: {}
-  defaultTextures:
-  - _Texture: {instanceID: 0}
-  - _texcoord: {instanceID: 0}
+  defaultTextures: []
   nonModifiableTextures: []
   userData: 
   assetBundleName: 
   assetBundleVariant: 
 AssetOrigin:
   serializedVersion: 1
-  productId: 306142
-  packageName: Easy Shockwaves VFX
-  packageVersion: 1.0.0
-  assetPath: Assets/Vefects/Easy Shockwaves VFX/_ Extra/Shaders/SH_Vefects_Extra_Grid_01.shader
-  uploadId: 720132
+  productId: 303497
+  packageName: Tentacles VFX - URP
+  packageVersion: 1.0.11
+  assetPath: Assets/_VFX/Easy Shockwaves VFX/_ Extra/Shaders/SH_Vefects_Extra_Grid_01.shader
+  uploadId: 761182
