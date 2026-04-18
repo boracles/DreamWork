@@ -66,5 +66,5 @@
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj"
     },
-    "dotnet.defaultSolution": "DreamWork.sln"
+    "dotnet.defaultSolution": "Dream6.sln"
 }
