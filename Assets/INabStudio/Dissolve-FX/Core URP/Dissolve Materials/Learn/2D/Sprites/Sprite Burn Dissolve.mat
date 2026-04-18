@@ -27,9 +27,9 @@ Material:
   m_ValidKeywords:
   - INVERT_DIRECTION_ON
   - _AXIS_Y
+  - _TRIPLANAR_SPACE_WORLD
   - _USE_DISSOLVE
   m_InvalidKeywords:
-  - _TRIPLANAR_SPACE_WORLD
   - _UV_CHANNEL_UV0
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0

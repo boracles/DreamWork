@@ -172,7 +172,7 @@ Material:
     - _Hardness_VD: 0
     - _Lerp_Scroll_Speed: 0.1
     - _Lerp_Tiling: 1
-    - _Main_Edge: 2.84
+    - _Main_Edge: 0.1
     - _Main_Edge_Pattern_Tiling: 34.11
     - _Main_Edge_Strength: 0.244
     - _MaxValue: 4.24
@@ -239,7 +239,7 @@ Material:
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
-    - _Additional_Edge_Color_1: {r: 0.156, g: 0.050470587, b: 0, a: 0}
+    - _Additional_Edge_Color_1: {r: 0, g: 0.06349175, b: 0.15686275, a: 0}
     - _Additional_Edge_Color_2: {r: 0, g: 0, b: 0, a: 1}
     - _Back_Color: {r: 0, g: 0, b: 0, a: 0}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
@@ -250,7 +250,7 @@ Material:
     - _Ember_Color: {r: 0, g: 0, b: 0, a: 1}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _Emission_Back_Color: {r: 0, g: 0, b: 0, a: 0}
-    - _Main_Edge_Color_1: {r: 2313.0354, g: 3067.9844, b: 1461.7098, a: 1}
+    - _Main_Edge_Color_1: {r: 1461.7098, g: 2360.528, b: 3067.9844, a: 1}
     - _Main_Edge_Color_2: {r: 0, g: 60.235294, b: 766.9961, a: 1}
     - _Rotation_Vector: {r: 0, g: 2, b: 0, a: 0}
     - _Rotation_Vector_Lerp: {r: 0, g: 0.2, b: 0, a: 0}

@@ -55,12 +55,12 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _ALPHATEST_ON
+  - _AXIS_Y
   - _TRIPLANAR_SPACE_OBJECT
   - _USE_DISSOLVE
   - _USE_TRIPLANAR_UVS
   m_InvalidKeywords:
   - INVERT_DIRECTION_ON
-  - _AXIS_Y
   - _BUILTIN_ALPHATEST_ON
   - _BUILTIN_AlphaClip
   - _DISABLE_SSR_TRANSPARENT

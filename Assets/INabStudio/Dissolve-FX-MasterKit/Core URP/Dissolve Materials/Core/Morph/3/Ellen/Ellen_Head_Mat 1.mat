@@ -26,6 +26,7 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _ALPHATEST_ON
+  - _AXIS_Y
   - _TRIPLANAR_SPACE_OBJECT
   - _USE_DISSOLVE
   - _USE_TRIPLANAR_UVS
@@ -133,6 +134,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AXIS: 1
     - _AdaptiveThicnkess: 0
     - _AddPrecomputedVelocity: 0
     - _AdditionalLightsAmount: 1

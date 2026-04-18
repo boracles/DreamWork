@@ -13,6 +13,7 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _ALPHATEST_ON
+  - _AXIS_Y
   - _TRIPLANAR_SPACE_WORLD
   - _USE_DISSOLVE
   - _USE_TRIPLANAR_UVS
@@ -93,6 +94,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AXIS: 1
     - _AlphaClip: 1
     - _AlphaToMask: 1
     - _Blend: 0
