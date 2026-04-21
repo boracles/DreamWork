@@ -59660,7 +59660,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!2083052967 &1212329819
 VisualEffect:
   m_ObjectHideFlags: 0
@@ -59679,13 +59679,13 @@ VisualEffect:
   m_PropertySheet:
     m_Float:
       m_Array:
-      - m_Value: 0
+      - m_Value: 0.06878911
         m_Name: Dissolve Amount
         m_Overridden: 1
       - m_Value: 5.37
         m_Name: Guide Tilling
         m_Overridden: 1
-      - m_Value: 2.12
+      - m_Value: 5.8
         m_Name: Guide Strength
         m_Overridden: 1
       - m_Value: 1
@@ -59829,7 +59829,7 @@ VFXRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1212329818}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -60215,7 +60215,7 @@ VisualEffect:
   m_PropertySheet:
     m_Float:
       m_Array:
-      - m_Value: 0
+      - m_Value: 0.06878911
         m_Name: Dissolve Amount
         m_Overridden: 1
       - m_Value: 5.37
@@ -60250,7 +60250,10 @@ VisualEffect:
         m_Overridden: 1
       - m_Value: 1
         m_Name: Particles Scale
-        m_Overridden: 0
+        m_Overridden: 1
+      - m_Value: -0.135
+        m_Name: Dissolve Adjust
+        m_Overridden: 1
     m_Vector2f:
       m_Array: []
     m_Vector3f:

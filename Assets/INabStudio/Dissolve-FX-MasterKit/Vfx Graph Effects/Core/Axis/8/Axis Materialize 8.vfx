@@ -23,10 +23,10 @@ MonoBehaviour:
     collapsed: 0
   uiBounds:
     serializedVersion: 2
-    x: -2071
-    y: -1663
+    x: -2043
+    y: -1365
     width: 2023
-    height: 5625
+    height: 3960
 --- !u!114 &114350483966674976
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -476,7 +476,7 @@ MonoBehaviour:
       inputSlot: {fileID: 8926484042661620494}
     - outputSlot: {fileID: 8926484042661617079}
       inputSlot: {fileID: 8926484042661620496}
-    position: {x: -1500, y: -298}
+    position: {x: -1555.5, y: -763.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -599,7 +599,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661617154}
       inputSlot: {fileID: 8926484042661620483}
-    position: {x: -1548, y: -247}
+    position: {x: -1603.5, y: -712.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -682,7 +682,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661617156}
       inputSlot: {fileID: 8926484042661620491}
-    position: {x: -1547, y: 65}
+    position: {x: -1602.5, y: -400.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -763,7 +763,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661617158}
       inputSlot: {fileID: 8926484042661620484}
-    position: {x: -1548, y: -197}
+    position: {x: -1603.5, y: -662.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -844,7 +844,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661617160}
       inputSlot: {fileID: 8926484042661620485}
-    position: {x: -1557, y: -154}
+    position: {x: -1612.5, y: -619.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -927,7 +927,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661617620}
       inputSlot: {fileID: 8926484042661620486}
-    position: {x: -1563, y: -117}
+    position: {x: -1618.5, y: -582.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -1008,7 +1008,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661617661}
       inputSlot: {fileID: 8926484042661620487}
-    position: {x: -1557, y: -78}
+    position: {x: -1612.5, y: -543.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -1089,7 +1089,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661617744}
       inputSlot: {fileID: 8926484042661620489}
-    position: {x: -1555, y: -8}
+    position: {x: -1610.5, y: -473.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -1170,7 +1170,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661617746}
       inputSlot: {fileID: 8926484042661620488}
-    position: {x: -1555, y: -42}
+    position: {x: -1610.5, y: -507.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -1307,7 +1307,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -1502, y: -1663}
+  m_UIPosition: {x: -1541, y: -1365}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -1336,7 +1336,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -998, y: -1663}
+  m_UIPosition: {x: -1097, y: -1365}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -1852,7 +1852,7 @@ MonoBehaviour:
   - {fileID: 8926484042661620400}
   - {fileID: 8926484042661620398}
   - {fileID: 8926484042661620574}
-  m_UIPosition: {x: -1348, y: 1577}
+  m_UIPosition: {x: -1316, y: 217}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -1914,7 +1914,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 8926484042661620231}
   m_Children: []
-  m_UIPosition: {x: 0, y: 126}
+  m_UIPosition: {x: 0, y: 210}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -1944,7 +1944,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 8926484042661618657}
   m_Children: []
-  m_UIPosition: {x: 0, y: 113}
+  m_UIPosition: {x: 0, y: 2}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -2063,7 +2063,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661620018}
       inputSlot: {fileID: 8926484042661620552}
-    position: {x: -1637, y: 536}
+    position: {x: -1692.5, y: 70.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -2525,7 +2525,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -1654, y: 283}
+  m_UIPosition: {x: -1522, y: -62}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -2549,7 +2549,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -498, y: 2172}
+  m_UIPosition: {x: -470, y: 788}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -2617,7 +2617,7 @@ MonoBehaviour:
   - {fileID: 8926484042661620246}
   - {fileID: 8926484042661620453}
   - {fileID: 8926484042661619493}
-  m_UIPosition: {x: -485, y: 2397}
+  m_UIPosition: {x: -457, y: 1013}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -2954,7 +2954,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 8926484042661620231}
   m_Children: []
-  m_UIPosition: {x: 0, y: 2}
+  m_UIPosition: {x: 0, y: 77}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -2981,7 +2981,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -472, y: 2997}
+  m_UIPosition: {x: -444, y: 1613}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -3020,7 +3020,7 @@ MonoBehaviour:
   - {fileID: 8926484042661620510}
   - {fileID: 8926484042661620282}
   - {fileID: 8926484042661620283}
-  m_UIPosition: {x: -511, y: 3295}
+  m_UIPosition: {x: -483, y: 1911}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -3161,7 +3161,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 8926484042661620275}
   m_Children: []
-  m_UIPosition: {x: 0, y: 187}
+  m_UIPosition: {x: 0, y: 150}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -3183,7 +3183,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 8926484042661620275}
   m_Children: []
-  m_UIPosition: {x: 0, y: 229}
+  m_UIPosition: {x: 0, y: 192}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -3332,7 +3332,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 8926484042661618657}
   m_Children: []
-  m_UIPosition: {x: 0, y: 0}
+  m_UIPosition: {x: 0, y: 184}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -3360,7 +3360,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 8926484042661618657}
   m_Children: []
-  m_UIPosition: {x: 0, y: 0}
+  m_UIPosition: {x: 0, y: 110}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -3388,7 +3388,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -2071, y: 1685}
+  m_UIPosition: {x: -2043, y: 301}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -3412,7 +3412,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -2071, y: 1519}
+  m_UIPosition: {x: -2043, y: 135}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -3436,7 +3436,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -1701, y: 1623}
+  m_UIPosition: {x: -1673, y: 239}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -3913,7 +3913,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -1980, y: 1950}
+  m_UIPosition: {x: -1952, y: 566}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -3969,7 +3969,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 8926484042661620231}
   m_Children: []
-  m_UIPosition: {x: 0, y: 0}
+  m_UIPosition: {x: 0, y: 118}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -4392,7 +4392,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661620477}
       inputSlot: {fileID: 8926484042661620497}
-    position: {x: -1541.3044, y: -348.69568}
+    position: {x: -1597, y: -814}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -4475,7 +4475,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661620479}
       inputSlot: {fileID: 8926484042661620490}
-    position: {x: -1580, y: 27}
+    position: {x: -1635.5, y: -438.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -4556,7 +4556,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661620481}
       inputSlot: {fileID: 8926484042661620492}
-    position: {x: -1580, y: 103}
+    position: {x: -1635.5, y: -362.5}
     expandedSlots: []
     expanded: 0
     supecollapsed: 0
@@ -4688,7 +4688,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"obj":{"fileID":2800000,"guid":"276d9e395ae18fe40a9b4988549f2349","type":3}}'
+      m_SerializableObject: '{"obj":{"fileID":2800000,"guid":"8f81b6045c74eaa40a19715bf3b52bd1","type":3}}'
     m_Space: -1
   m_Property:
     name: Guide Texture
@@ -5147,7 +5147,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -1085, y: 3553}
+  m_UIPosition: {x: -1057, y: 2169}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -5171,7 +5171,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -820, y: 3665}
+  m_UIPosition: {x: -792, y: 2281}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -5308,7 +5308,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -1289, y: 3675}
+  m_UIPosition: {x: -1261, y: 2291}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -5364,7 +5364,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -1067, y: 3744}
+  m_UIPosition: {x: -1039, y: 2360}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -5491,7 +5491,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 8926484042661620275}
   m_Children: []
-  m_UIPosition: {x: 0, y: 0}
+  m_UIPosition: {x: 0, y: 77}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -5519,7 +5519,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 8926484042661620231}
   m_Children: []
-  m_UIPosition: {x: 0, y: 0}
+  m_UIPosition: {x: 0, y: 2}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -5546,7 +5546,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: -2024, y: 2088}
+  m_UIPosition: {x: -1996, y: 704}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -7507,7 +7507,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 8926484042661618657}
   m_Children: []
-  m_UIPosition: {x: 0, y: 0}
+  m_UIPosition: {x: 0, y: 254}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
