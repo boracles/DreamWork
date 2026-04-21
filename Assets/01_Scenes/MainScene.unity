@@ -59679,7 +59679,7 @@ VisualEffect:
   m_PropertySheet:
     m_Float:
       m_Array:
-      - m_Value: 0.06878911
+      - m_Value: 0
         m_Name: Dissolve Amount
         m_Overridden: 1
       - m_Value: 5.37
@@ -60215,7 +60215,7 @@ VisualEffect:
   m_PropertySheet:
     m_Float:
       m_Array:
-      - m_Value: 0.06878911
+      - m_Value: 0
         m_Name: Dissolve Amount
         m_Overridden: 1
       - m_Value: 5.37
