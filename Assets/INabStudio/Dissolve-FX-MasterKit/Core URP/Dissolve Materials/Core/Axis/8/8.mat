@@ -61,11 +61,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: f424d1795e107b348bebec8a4dc8143e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 63f7e7f67217d6343a9a2ed36495fda5, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: db4ee3571e158eb43967dc32d8a137f0, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -135,7 +135,7 @@ Material:
     m_Ints: []
     m_Floats:
     - INVERT_DIRECTION: 1
-    - _2_sided_Additional_Edge: 0
+    - _2_sided_Additional_Edge: 1
     - _2_sided_Additional_Edge_VD: 0
     - _AXIS: 1
     - _AddPrecomputedVelocity: 0
@@ -182,11 +182,11 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _GuideAdjuster: 0
-    - _GuideStrength: 2.12
-    - _GuideTilling: 5.37
+    - _GuideStrength: 1.09
+    - _GuideTilling: 1.23
     - _Guide_Affects_Edges: 1
     - _Guide_Affects_Edges_VD: 0
-    - _Hardness: 0.568
+    - _Hardness: 0
     - _Hardness_VD: 0.5
     - _Lerp_Scroll_Speed: 0.1
     - _Lerp_Tiling: 1
@@ -214,7 +214,7 @@ Material:
     - _RenderQueueType: 1
     - _RequireSplitLighting: 0
     - _Rotation_Impact: 1
-    - _Scroll_Speed: 0
+    - _Scroll_Speed: -0.3
     - _Smoothness: 1
     - _SmoothnessTextureChannel: 0
     - _Smoothness_1: 2.84
@@ -257,7 +257,7 @@ Material:
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
-    - _Additional_Edge_Color_1: {r: 0.156, g: 0.050470587, b: 0, a: 0}
+    - _Additional_Edge_Color_1: {r: 0, g: 0.068339035, b: 0.15686275, a: 0}
     - _Additional_Edge_Color_2: {r: 0, g: 0, b: 0, a: 1}
     - _Back_Color: {r: 85.71304, g: 154.65453, b: 956.3774, a: 0}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
