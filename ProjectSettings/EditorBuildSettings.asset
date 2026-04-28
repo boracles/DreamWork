@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/01_Scenes/MainScene.unity
+    path: Assets/01_Scenes/MainScene_1.unity
     guid: 3bc1061370b3fdd4fbb630bcf4860e74
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 56fdd2c85e1c3d040939976477646606, type: 2}
