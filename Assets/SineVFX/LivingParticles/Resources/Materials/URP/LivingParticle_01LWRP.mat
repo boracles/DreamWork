@@ -78,6 +78,9 @@ Material:
     - _DistancePower: 4
     - _FinalMaskMultiply: 2
     - _FinalPower: 10
+    - _GroundFadePower: 1
+    - _GroundInnerRadius: 6.4
+    - _GroundOuterRadius: 20
     - _InvFade: 1
     - _LockYOffset: 1
     - _MaskAffectsTransparency: 0
@@ -96,6 +99,7 @@ Material:
     - _FinalColor: {r: 1, g: 1, b: 1, a: 1}
     - _FinalColor2: {r: 0, g: 0, b: 0, a: 0}
     - _FinalUnlitColor: {r: 0, g: 0, b: 0, a: 1}
+    - _GroundCenter: {r: 0, g: 0, b: 34.31, a: 0}
     - _TintColor: {r: 1, g: 0, b: 0, a: 0.5}
     - _UnlitColor: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

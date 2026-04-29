@@ -26,7 +26,11 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 		[Toggle(_MASKAFFECTSTRANSPARENCY_ON)] _MaskAffectsTransparency("Mask Affects Transparency", Float) = 0
 		[ASEEnd]_MaskOpacityPower("Mask Opacity Power", Range( 0 , 10)) = 1
 
-
+		_GroundCenter("Ground Center", Vector) = (0,0,0,0)
+		_GroundInnerRadius("Ground Inner Radius", Float) = 2
+		_GroundOuterRadius("Ground Outer Radius", Float) = 10
+		_GroundFadePower("Ground Fade Power", Float) = 1
+		
 		//_TessPhongStrength( "Tess Phong Strength", Range( 0, 1 ) ) = 0.5
 		//_TessValue( "Tess Max Tessellation", Range( 1, 32 ) ) = 16
 		//_TessMin( "Tess Min Distance", Float ) = 10
@@ -248,6 +252,7 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 				float4 ase_texcoord4 : TEXCOORD4;
 				float4 ase_color : COLOR;
 				float4 ase_texcoord5 : TEXCOORD5;
+				float3 particleWorldPos : TEXCOORD6;
 				UNITY_VERTEX_INPUT_INSTANCE_ID
 				UNITY_VERTEX_OUTPUT_STEREO
 			};
@@ -266,6 +271,12 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 			float _CameraFadeOffset;
 			float _CloseFadeDistance;
 			float _MaskOpacityPower;
+
+			float4 _GroundCenter;
+			float _GroundInnerRadius;
+			float _GroundOuterRadius;
+			float _GroundFadePower;
+
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -332,6 +343,7 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 
 				float3 positionWS = TransformObjectToWorld( v.vertex.xyz );
 				float4 positionCS = TransformWorldToHClip( positionWS );
+				o.particleWorldPos = positionWS;
 
 				#if defined(ASE_NEEDS_FRAG_WORLD_POSITION)
 					o.worldPos = positionWS;
@@ -499,11 +511,24 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 				float staticSwitch91 = temp_output_57_0;
 				#endif
 				float clampResult74 = clamp( staticSwitch91 , 0.0 , 1.0 );
-				
+
+				// Ground radial alpha mask
+				float2 particleXZ = IN.particleWorldPos.xz;
+				float2 groundCenterXZ = _GroundCenter.xz;
+
+				float groundDist = distance(particleXZ, groundCenterXZ);
+
+				float groundFade = saturate(
+					(groundDist - _GroundInnerRadius) / max(0.0001, (_GroundOuterRadius - _GroundInnerRadius))
+				);
+
+				float groundMask = 1.0 - groundFade;
+				groundMask = pow(groundMask, _GroundFadePower);
+
 				float3 BakedAlbedo = 0;
 				float3 BakedEmission = 0;
 				float3 Color = ( staticSwitch81 * IN.ase_color * _FinalPower ).rgb;
-				float Alpha = clampResult74;
+				float Alpha = clampResult74 * groundMask;
 				float AlphaClipThreshold = 0.5;
 				float AlphaClipThresholdShadow = 0.5;
 
