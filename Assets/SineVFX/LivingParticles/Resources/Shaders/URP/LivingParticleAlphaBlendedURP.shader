@@ -320,7 +320,7 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = ( ResultMask53 * CenterVector44 * _OffsetPower * float4( staticSwitch49 , 0.0 ) ).xyz;
+				float3 vertexValue = float3(0, ResultMask53 * _OffsetPower, 0);
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					v.vertex.xyz = vertexValue;
@@ -670,7 +670,7 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = ( ResultMask53 * CenterVector44 * _OffsetPower * float4( staticSwitch49 , 0.0 ) ).xyz;
+				float3 vertexValue = float3(0, ResultMask53 * _OffsetPower, 0);
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					v.vertex.xyz = vertexValue;
@@ -1011,7 +1011,7 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = ( ResultMask53 * CenterVector44 * _OffsetPower * float4( staticSwitch49 , 0.0 ) ).xyz;
+				float3 vertexValue = float3(0, ResultMask53 * _OffsetPower, 0);
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					v.vertex.xyz = vertexValue;
@@ -1340,7 +1340,7 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = ( ResultMask53 * CenterVector44 * _OffsetPower * float4( staticSwitch49 , 0.0 ) ).xyz;
+				float3 vertexValue = float3(0, ResultMask53 * _OffsetPower, 0);
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					v.vertex.xyz = vertexValue;
@@ -1641,7 +1641,7 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 				#else
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
-				float3 vertexValue = ( ResultMask53 * CenterVector44 * _OffsetPower * float4( staticSwitch49 , 0.0 ) ).xyz;
+				float3 vertexValue = float3(0, ResultMask53 * _OffsetPower, 0);
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					v.vertex.xyz = vertexValue;
 				#else
@@ -1947,7 +1947,7 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = ( ResultMask53 * CenterVector44 * _OffsetPower * float4( staticSwitch49 , 0.0 ) ).xyz;
+				float3 vertexValue = float3(0, ResultMask53 * _OffsetPower, 0);
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					v.vertex.xyz = vertexValue;
@@ -2259,7 +2259,7 @@ Shader "SineVFX/LivingParticles/LivingParticleAlphaBlendedURP"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = ( ResultMask53 * CenterVector44 * _OffsetPower * float4( staticSwitch49 , 0.0 ) ).xyz;
+				float3 vertexValue = float3(0, ResultMask53 * _OffsetPower, 0);
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					v.vertex.xyz = vertexValue;
