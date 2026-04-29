@@ -30730,7 +30730,7 @@ Transform:
   m_GameObject: {fileID: 689281509}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.03, y: 0.1, z: 7.9500003}
+  m_LocalPosition: {x: -0.03, y: 0.1, z: -16.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -41708,7 +41708,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1020447956
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41882,7 +41882,7 @@ Transform:
   m_GameObject: {fileID: 1020447955}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: -0.03, y: -0.35, z: 10.79}
+  m_LocalPosition: {x: -0.03, y: -0.35, z: -13.860002}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -63233,7 +63233,7 @@ VisualEffect:
       - m_Value: {x: -0, y: 0, z: 0}
         m_Name: Circle Transform_angles
         m_Overridden: 1
-      - m_Value: {x: -0.03, y: 0.1, z: 7.9500003}
+      - m_Value: {x: -0.03, y: 0.1, z: -16.7}
         m_Name: Circle Transform_position
         m_Overridden: 1
       - m_Value: {x: 1, y: 1, z: 1}
@@ -63311,8 +63311,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ExecuteInEditor: 1
-  m_Bindings:
-  - {fileID: 1333315089}
+  m_Bindings: []
   m_VisualEffect: {fileID: 1333315088}
 --- !u!73398921 &1333315091
 VFXRenderer:
@@ -63322,7 +63321,7 @@ VFXRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1333315087}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
