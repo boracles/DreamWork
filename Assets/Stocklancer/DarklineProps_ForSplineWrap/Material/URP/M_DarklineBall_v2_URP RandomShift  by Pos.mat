@@ -204,7 +204,7 @@ Material:
     - _Proc_random_s_seed: 1
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Randomize_growth: 0
+    - _Randomize_growth: 1
     - _Roughness_mask_Conotrast_center: 0.85
     - _Roughness_mask_Contrast: 4
     - _Roughness_rate_1: 0.7
@@ -256,8 +256,8 @@ Material:
     - _Wave_narrowing_Max: 20
     - _Wave_narrowing_Min: 15
     - _Wave_position_variation: 10
-    - _Wave_speed_Max: -0.5
-    - _Wave_speed_Min: -0.4
+    - _Wave_speed_Max: 0.5
+    - _Wave_speed_Min: 0.4
     - _Wave_thickness_2: 2
     - _Waves_Along_lines: 1
     - _Waves_By_depth_from_surface: 0
