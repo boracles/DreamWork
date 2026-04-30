@@ -258,7 +258,7 @@ Material:
     - _Wave_position_variation: 10
     - _Wave_speed_Max: -0.5
     - _Wave_speed_Min: -0.4
-    - _Wave_thickness_2: 0.5
+    - _Wave_thickness_2: 2
     - _Waves_Along_lines: 1
     - _Waves_By_depth_from_surface: 0
     - _Waves_from_Head_to_limbs: 0
