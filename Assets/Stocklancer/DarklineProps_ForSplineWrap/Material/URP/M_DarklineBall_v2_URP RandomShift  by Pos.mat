@@ -63,7 +63,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AO_Power: 0
+    - _AO_Power: 1
     - _AO_Power_2: 0.2
     - _AO_contrast: 1
     - _AO_contrast_center: 0.5
@@ -90,7 +90,7 @@ Material:
     - _E_color_mask_random_by_line: 1
     - _Emission_Head_to_limbs: 0
     - _Emission_Power_1: 10
-    - _Emission_Power_2: 20
+    - _Emission_Power_2: 40
     - _Emission_Random_by_line: 1
     - _Emission_along_line: 1
     - _Emission_by_depth_from_surface: 0
@@ -98,7 +98,7 @@ Material:
     - _Emission_contrast_center: 0
     - _Emission_mask_from_Sharp_details_of_texture: 0.95
     - _Emission_mask_from_Smooth_details_of_texture: -0.95
-    - _EnableGrowth: 0
+    - _EnableGrowth: 1
     - _EnableGrowth_Tip_Emission_Additive: 1
     - _Enable_Emission: 1
     - _Enable_Opacity: 0
@@ -135,7 +135,7 @@ Material:
     - _Fresnel_rate_masking: 1
     - _Fresnell_uses_waves: 1
     - _Global_HUE_Lerp_rate: 1
-    - _Growth_Rate: 0.3
+    - _Growth_Rate: 1
     - _Growth_Tip_EmissionRate: 20
     - _Growth_center_ALPHA: 0.5
     - _HUE_Shift: 0
@@ -272,21 +272,21 @@ Material:
     - _noise_scale_Variation: 0
     - _noise_scale_max: 10
     - _noise_scale_min: 5
-    - _use_Dueal_AO_masked_by_mesh_Depth_from_surface: 1
+    - _use_Dueal_AO_masked_by_mesh_Depth_from_surface: 0
     - _wave_start_Location_variation: 1
     - _wave_thickness_1: 0
     m_Colors:
-    - _Base_Color_1: {r: 0.058823504, g: 0, b: 0, a: 0}
-    - _Base_Color_2: {r: 0, g: 0.058823504, b: 0.058823504, a: 0}
-    - _Emission_Color_1: {r: 1, g: 0.02745098, b: 0, a: 1}
-    - _Emission_Color_2: {r: 0, g: 0.5607843, b: 1, a: 0}
-    - _Fresnel_Color_1: {r: 0, g: 0.6766281, b: 1, a: 1}
+    - _Base_Color_1: {r: 1, g: 1, b: 1, a: 0}
+    - _Base_Color_2: {r: 1, g: 1, b: 1, a: 0}
+    - _Emission_Color_1: {r: 1, g: 1, b: 1, a: 1}
+    - _Emission_Color_2: {r: 1, g: 1, b: 1, a: 0}
+    - _Fresnel_Color_1: {r: 1, g: 1, b: 1, a: 1}
     - _Fresnel_Color_2: {r: 0, g: 0, b: 0, a: 1}
-    - _Growth_Tip_Emission_Color_1: {r: 0.9716981, g: 0.16078427, b: 0.15125486, a: 0}
-    - _Growth_Tip_Emission_Color_2: {r: 1, g: 0.6980392, b: 0.30980387, a: 0}
+    - _Growth_Tip_Emission_Color_1: {r: 1, g: 1, b: 1, a: 0}
+    - _Growth_Tip_Emission_Color_2: {r: 1, g: 1, b: 1, a: 0}
     - _Select_and_mix_Random_Channels: {r: 1, g: 0, b: 0, a: 0}
-    - _Texture_Color: {r: 0.23921567, g: 0.11764706, b: 0.31372547, a: 0}
-    - _Wave_color_1: {r: 1, g: 0, b: 0, a: 0}
-    - _Wave_color_2: {r: 1, g: 0.4471315, b: 0, a: 0}
+    - _Texture_Color: {r: 1, g: 1, b: 1, a: 0}
+    - _Wave_color_1: {r: 1, g: 1, b: 1, a: 0}
+    - _Wave_color_2: {r: 1, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
