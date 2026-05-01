@@ -126,11 +126,11 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _InnerRadius: 6.4
+    - _InnerRadius: 12
     - _MaxRadius: 1
     - _Metallic: 0
     - _OcclusionStrength: 1
-    - _OuterRadius: 20
+    - _OuterRadius: 40
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0

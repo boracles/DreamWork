@@ -6,7 +6,15 @@ using UnityEngine.InputSystem;
 public class DreamSphereClickActivator : MonoBehaviour
 {
     public Camera targetCamera;
-    public string splineChildName = "Spline";
+
+    [System.Serializable]
+    public class DreamSplinePair
+    {
+        public Transform dreamSphere;
+        public GameObject spline;
+    }
+
+    public DreamSplinePair[] pairs;
 
     void Awake()
     {
@@ -40,36 +48,31 @@ public class DreamSphereClickActivator : MonoBehaviour
         {
             Transform clickedObject = hit.transform;
 
-            if (clickedObject.name.StartsWith("DreamSphere"))
+            foreach (var pair in pairs)
             {
-                ActivateSplineAndGrow(clickedObject);
+                if (pair.dreamSphere == clickedObject)
+                {
+                    ActivateSplineAndGrow(pair.spline);
+                    break;
+                }
             }
         }
     }
 
-    void ActivateSplineAndGrow(Transform dreamSphere)
+    void ActivateSplineAndGrow(GameObject splineObject)
     {
-        Transform spline = dreamSphere.Find(splineChildName);
+        if (splineObject == null) return;
 
-        if (spline == null)
-        {
-            Debug.LogWarning($"{dreamSphere.name} 안에 {splineChildName} 자식 오브젝트가 없습니다.");
-            return;
-        }
+        splineObject.SetActive(true);
 
-        // 1. Spline 활성화
-        spline.gameObject.SetActive(true);
-
-        // 2. Spline에 붙어 있는 GrowthRateController 찾기
-        GrowthRateController growth = spline.GetComponent<GrowthRateController>();
+        GrowthRateController growth = splineObject.GetComponent<GrowthRateController>();
 
         if (growth == null)
         {
-            Debug.LogWarning($"{spline.name}에 GrowthRateController가 없습니다.");
+            Debug.LogWarning($"{splineObject.name}에 GrowthRateController가 없습니다.");
             return;
         }
 
-        // 3. Growth 실행
         growth.ResetGrowth();
         growth.PlayGrowth();
     }
