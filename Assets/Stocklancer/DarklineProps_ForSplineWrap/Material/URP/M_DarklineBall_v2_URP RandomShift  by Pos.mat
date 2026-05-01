@@ -135,7 +135,7 @@ Material:
     - _Fresnel_rate_masking: 1
     - _Fresnell_uses_waves: 1
     - _Global_HUE_Lerp_rate: 1
-    - _Growth_Rate: 1
+    - _Growth_Rate: 0
     - _Growth_Tip_EmissionRate: 20
     - _Growth_center_ALPHA: 0.5
     - _HUE_Shift: 0

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 577277782199424453}
   - component: {fileID: 2176706482574893267}
   - component: {fileID: 9047689649354911045}
+  - component: {fileID: 736421758382676541}
   m_Layer: 0
   m_Name: Spline
   m_TagString: Untagged
@@ -89,3 +90,18 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &736421758382676541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8619364855668338545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 263869ea2234e4b93b9e31d6d56b8fbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrowthRateController
+  targetRenderer: {fileID: 9047689649354911045}
+  growthRateProperty: _Growth_Rate
+  duration: 2
