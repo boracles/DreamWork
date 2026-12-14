@@ -15,7 +15,6 @@ internal sealed class SpatialBackchannelParticles
     // Where a gaze about 50 degrees above the horizon from the reclined head meets the canopy.
     private static readonly Vector3 NoticeGaze = new Vector3(0.18f, 3.6f, 2.4f);
     public static readonly Vector3 Listener =new Vector3(0.18f, 0.94f, 0.13f);
-    private static readonly Vector3 ReclinedGaze = (NoticeGaze - Listener).normalized;
 
     private struct Anchor
     {
@@ -136,20 +135,23 @@ internal sealed class SpatialBackchannelParticles
                 }
                 case ListeningCue.Acknowledge:
                 {
-                    // Carry the canopy light into view, easing to a stop before the listener.
-                    Vector3 ray = p - Listener;
-                    float depth = Vector3.Dot(ray, ReclinedGaze);
-                    if (depth < 1.9f || p.y < 1.4f) continue;
-                    Vector3 lateral = ray - ReclinedGaze * depth;
-                    float coverage = 1f - Mathf.SmoothStep(0f, 1f, (lateral.magnitude - 1.4f) / 2.0f);
-                    float delay = 0.55f * anchor.Phase;
-                    float travel = Mathf.SmoothStep(0f, 1f, (elapsed - delay) / 2.4f);
-                    Vector3 arrival = Listener + ReclinedGaze * (1.14f + anchor.Clearance)
-                        + lateral * 0.58f + anchor.Drift * 0.35f;
-                    position = Vector3.Lerp(p + anchor.Inward * 0.12f, arrival, travel);
-                    float rise = Mathf.SmoothStep(0f, 1f, (elapsed - delay) / 0.48f);
-                    intensity = coverage * wave.w * rise * (0.82f + 0.44f * travel);
-                    size = anchor.Size * Mathf.Lerp(1.15f, 0.78f, travel);
+                    // Two rising arcs cradle the shoulders. Lower lights stay under the arms.
+                    if (i >= 520) continue;
+                    float side = (i & 1) == 0 ? -1f : 1f;
+                    float along = (anchor.Clearance - 0.16f) / 0.51f;
+                    float reach = anchor.Phase;
+                    float lift = Mathf.SmoothStep(0f, 1f, (elapsed - 0.18f - 0.52f * along) / 2.35f);
+                    float arc = 0.34f + reach * (0.68f + 1.55f * lift);
+                    float width = 1.16f + 0.17f * along;
+                    float height = 0.87f + 0.22f * along;
+                    position = Seat + new Vector3(
+                        side * width * Mathf.Sin(arc),
+                        0.43f + 0.14f * lift + height * (1f - Mathf.Cos(arc)),
+                        -0.66f + 2.22f * along)
+                        + anchor.Drift * (0.48f + 0.36f * lift);
+                    float rise = Mathf.SmoothStep(0f, 1f, (elapsed - 0.42f * along) / 0.75f);
+                    intensity = wave.w * rise * (0.72f + 0.28f * reach);
+                    size = anchor.Size * 0.92f;
                     rotation = 0f;
                     color = new Color32(255, 208, 160, 255);
                     break;

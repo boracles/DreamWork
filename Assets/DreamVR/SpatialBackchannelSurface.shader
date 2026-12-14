@@ -64,13 +64,15 @@ Shader "DreamWork/Spatial Backchannel Surface"
                     float lifted = smoothstep(0.0, 1.0, offset + 0.5);
                     return coverage * _ListeningCue.w * max(0.9 * (1.0 - smoothstep(0.0, 1.0, abs(offset))), 0.5 * lifted);
                 }
-                else // Acknowledge: warmth creeps down the walls and pools low around the seat (w carries the beats).
+                else // Acknowledge: a warm base under the seat expands to either side.
                 {
-                    coordinate = length(p - float3(0.18, 0.5, 0.65));
-                    coverage = 1.0 - smoothstep(2.6, 3.8, p.y);
-                    float offset = (coordinate - _ListeningCue.x) / _ListeningCue.z;
-                    float pooled = smoothstep(0.0, 1.0, offset + 0.5) * (1.0 - smoothstep(1.2, 3.6, coordinate));
-                    return coverage * _ListeningCue.w * max(0.8 * (1.0 - smoothstep(0.0, 1.0, abs(offset))), pooled);
+                    float3 local = p - float3(0.18, 0.5, 0.65);
+                    float lift = _ListeningCue.x;
+                    float baseGlow = 1.0 - smoothstep(0.45, 2.2, length(local * float3(1.0, 1.4, 0.75)));
+                    float sides = smoothstep(0.3, 1.3, abs(local.x))
+                        * (1.0 - smoothstep(0.8, 3.1, abs(local.z)))
+                        * (1.0 - smoothstep(0.2 + lift * 1.5, 1.2 + lift * 1.5, local.y));
+                    return _ListeningCue.w * max(baseGlow, 0.55 * lift * sides);
                 }
             }
 

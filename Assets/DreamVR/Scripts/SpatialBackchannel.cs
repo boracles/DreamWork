@@ -97,16 +97,15 @@ public sealed class SpatialBackchannel : MonoBehaviour
         }
         else
         {
-            // Acknowledge is slow on purpose. It fades in over a second while the front (x) takes
-            // 2.7 s to come down the walls to the seat, then w carries two soft, wide beats.
+            // Light the seat first, then lift both sides and let the embrace settle.
             float progress = elapsed / duration;
-            float front = Mathf.Lerp(5.6f, 0.5f, Mathf.SmoothStep(0f, 1f, progress / 0.62f));
+            float lift = Mathf.SmoothStep(0f, 1f, (elapsed - 0.18f) / 2.6f);
             float first = (elapsed - 2.85f) / 0.20f;
             float second = (elapsed - 3.35f) / 0.20f;
             float beat = Mathf.Max(Mathf.Exp(-first * first), 0.8f * Mathf.Exp(-second * second));
             float fade = Mathf.SmoothStep(0f, 1f, progress / 0.26f)
                 * (1f - Mathf.SmoothStep(0f, 1f, (progress - 0.72f) / 0.28f));
-            wave = new Vector4(front, (float)cue, 0.9f, fade * (0.80f + 0.20f * beat));
+            wave = new Vector4(lift, (float)cue, 0f, fade * (0.80f + 0.20f * beat));
         }
 
         SetCue(wave);
