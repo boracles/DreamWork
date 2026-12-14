@@ -10,14 +10,7 @@ Shader "DreamWork/Spatial Backchannel Surface"
         Tags { "RenderPipeline" = "UniversalPipeline" "RenderType" = "Opaque" }
         Cull Off
 
-        Pass
-        {
-            Tags { "LightMode" = "SRPDefaultUnlit" }
-
-            HLSLPROGRAM
-            #pragma vertex Vert
-            #pragma fragment Frag
-            #pragma multi_compile_instancing
+        HLSLINCLUDE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
@@ -36,6 +29,7 @@ Shader "DreamWork/Spatial Backchannel Surface"
                 float4 positionCS : SV_POSITION;
                 float3 restPosition : TEXCOORD0;
                 float3 normalOS : TEXCOORD1;
+                float3 positionWS : TEXCOORD2;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -91,10 +85,57 @@ Shader "DreamWork/Spatial Backchannel Surface"
                 float floorWeight = smoothstep(0.03, 0.65, p.y);
                 float flex = (0.010 + 0.026 * foldFlex) * lerp(0.25, 1.0, floorWeight);
                 float3 position = p - input.normalOS * flex * SurfaceResponse(p);
-                output.positionCS = TransformObjectToHClip(position);
+                output.positionWS = TransformObjectToWorld(position);
+                output.positionCS = TransformWorldToHClip(output.positionWS);
                 output.restPosition = p;
                 output.normalOS = input.normalOS;
                 return output;
+            }
+
+        ENDHLSL
+        Pass
+        {
+            Tags { "LightMode" = "DepthNormalsOnly" }
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Normals
+            #pragma multi_compile_instancing
+            half4 Normals(Varyings input) : SV_Target
+            {
+                return half4(TransformObjectToWorldNormal(input.normalOS), 0);
+            }
+            ENDHLSL
+        }
+        Pass
+        {
+            Tags { "LightMode" = "DepthOnly" }
+            ColorMask 0
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Depth
+            #pragma multi_compile_instancing
+            half4 Depth(Varyings input) : SV_Target { return 0; }
+            ENDHLSL
+        }
+        Pass
+        {
+            Tags { "LightMode" = "UniversalForwardOnly" }
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+            half3 DiffuseLight(Light source, half3 normalWS)
+            {
+                return source.color * (source.distanceAttenuation * source.shadowAttenuation
+                    * saturate(dot(normalWS, source.direction)));
             }
 
             float Hash(float3 p)
@@ -131,7 +172,6 @@ Shader "DreamWork/Spatial Backchannel Surface"
                 float foldOffset = p.y - FoldHeight(p) - 0.10 * response;
                 float wall = smoothstep(0.44, 1.12, p.y);
                 float reflected = exp(-5.4 * foldOffset * foldOffset) * wall;
-                float farWall = smoothstep(-2.8, 2.6, p.z);
                 float rim = exp(-6.2 * abs(p.y - 0.36 - 0.028 * p.x * p.x))
                     * smoothstep(2.8, 4.7, length(float2(p.x, 0.83 * p.z)));
 
@@ -147,12 +187,22 @@ Shader "DreamWork/Spatial Backchannel Surface"
                 half3 shadow = half3(0.241, 0.160, 0.105);
                 half3 lamplight = half3(1.0, 0.80, 0.62);
                 half3 reflectedLight = half3(1.0, 0.70, 0.51);
-                half3 color = lerp(shadow, linen, saturate(0.46 + 0.27 * farWall + 0.18 * n.y));
+                half3 color = lerp(shadow, linen, saturate(0.47 + 0.18 * n.y));
                 color *= lerp(0.51, 1.0, slopeShadow) * (0.78 + 0.25 * mottling + 0.12 * nap + 0.11 * grain);
-                color += lamplight * (0.032 + 0.020 * farWall + 0.21 * canopy);
-                color += reflectedLight * ((0.064 + 0.031 * farWall) * reflected + 0.040 * rim);
+                color += lamplight * (0.032 + 0.16 * canopy);
+                color += reflectedLight * (0.074 * reflected + 0.040 * rim);
                 color += reflectedLight * (0.094 * seatLight + 0.050 * seatTop) * floor * (0.87 + 0.13 * nap);
-                color *= 0.36;
+                InputData inputData = (InputData)0;
+                inputData.positionWS = input.positionWS;
+                inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+                half3 normalWS = TransformObjectToWorldNormal(n);
+                AmbientOcclusionFactor ao = GetScreenSpaceAmbientOcclusion(inputData.normalizedScreenSpaceUV);
+                half3 direct = DiffuseLight(GetMainLight(TransformWorldToShadowCoord(input.positionWS)), normalWS);
+                uint lightCount = GetAdditionalLightsCount();
+                LIGHT_LOOP_BEGIN(lightCount)
+                    direct += DiffuseLight(GetAdditionalLight(lightIndex, input.positionWS, half4(1,1,1,1)), normalWS);
+                LIGHT_LOOP_END
+                color *= 0.084 * ao.indirectAmbientOcclusion + 0.19 * direct * ao.directAmbientOcclusion;
                 float bounce = 0.013 + 0.016 * reflected + 0.012 * canopy + 0.011 * seatTop * floor;
                 color += lamplight * bounce * response;
                 // Acknowledge also warms the surface itself, so it reads as feeling rather than light.

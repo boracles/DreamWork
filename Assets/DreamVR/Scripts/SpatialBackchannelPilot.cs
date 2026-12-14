@@ -117,15 +117,6 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
         figure.SetParent(roomSurface.transform, false);
         figure.localPosition = SpatialBackchannelParticles.Seat;
 
-        // The room is unlit, so the stand-in brings its own lamp to give the default material form.
-        var lamp = new GameObject("Stand-In Lamp").AddComponent<Light>();
-        lamp.transform.SetParent(figure, false);
-        lamp.transform.localPosition = new Vector3(-0.5f, 2.4f, 0.9f);
-        lamp.type = LightType.Point;
-        lamp.range = 4.5f;
-        lamp.intensity = 1.5f;
-        lamp.color = new Color(1f, 0.86f, 0.72f);
-
         // Joint heights follow the hollow carved into the room mesh: 0.38 under the hips, rising
         // to 0.67 under the shoulders and 0.84 under the head, and falling away past the knees.
         var body = new Color(0.78f, 0.72f, 0.66f);
