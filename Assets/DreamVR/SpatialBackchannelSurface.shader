@@ -53,7 +53,7 @@ Shader "DreamWork/Spatial Backchannel Surface"
                     coordinate = length(p - float3(0.18, 0.94, 0.13));
                     coverage = smoothstep(0.9, 1.6, p.y) * (1.0 - smoothstep(3.0, 4.0, p.y))
                         * smoothstep(-2.87, -0.87, p.z);
-                    float ripple = 1.0 - smoothstep(0.0, 0.9, abs(_ListeningCue.x - coordinate));
+                    float ripple = 1.0 - smoothstep(0.0, 1.4, abs(_ListeningCue.x - coordinate));
                     return coverage * (0.20 * _ListeningCue.z + 0.46 * _ListeningCue.w * ripple);
                 }
                 else if (cue < 2.5) // Notice: light opens outward from where the reclined listener looks and stays up.

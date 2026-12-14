@@ -80,7 +80,7 @@ public sealed class SpatialBackchannel : MonoBehaviour
             // z is the resting presence. w is a ripple that leaves the listener once per cycle, slows
             // toward the walls and fades out, with a short rest before the next one.
             float progress = Mathf.Clamp01(elapsed % duration / ContinueRippleDuration);
-            float front = Mathf.Lerp(1.8f, 6.2f, 1f - (1f - progress) * (1f - progress));
+            float front = Mathf.Lerp(1.8f, 7.4f, 1f - (1f - progress) * (1f - progress));
             float ripple = Mathf.SmoothStep(0f, 1f, progress / 0.22f)
                 * (1f - Mathf.SmoothStep(0f, 1f, (progress - 0.40f) / 0.60f));
             float breath = Mathf.SmoothStep(0f, 1f, elapsed / 0.9f);

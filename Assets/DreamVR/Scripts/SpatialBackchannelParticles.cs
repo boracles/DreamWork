@@ -6,16 +6,16 @@ using Object = UnityEngine.Object;
 internal sealed class SpatialBackchannelParticles
 {
     private const int ParticleCount = 1350;
-    private const int HoldCount = 3200;
+    private const int HoldCount = 1400;
     private static readonly int ShapeProperty = Shader.PropertyToID("_CueShape");
-    private const float ContinueRippleWidth = 0.9f;
+    private const float ContinueRippleWidth = 1.4f;
     // Centre of the seat mound, and the head of someone reclined in its hollow against the raised
     // head rest with their feet toward +z, both in room space. The surface shader repeats these points.
     public static readonly Vector3 Seat = new Vector3(0.18f, 0f, 0.65f);
     // Where a gaze about 50 degrees above the horizon from the reclined head meets the canopy.
     private static readonly Vector3 NoticeGaze = new Vector3(0.18f, 3.6f, 2.4f);
-    private static readonly Vector3 AcknowledgePool =new Vector3(0.18f, 0.5f, 0.65f);
     public static readonly Vector3 Listener =new Vector3(0.18f, 0.94f, 0.13f);
+    private static readonly Vector3 ReclinedGaze = (NoticeGaze - Listener).normalized;
 
     private struct Anchor
     {
@@ -31,7 +31,7 @@ internal sealed class SpatialBackchannelParticles
 
     private readonly Anchor[] anchors = new Anchor[ParticleCount];
     private readonly Anchor[] holdAnchors = new Anchor[HoldCount];
-    private readonly ParticleSystem.Particle[] frame = new ParticleSystem.Particle[HoldCount];
+    private readonly ParticleSystem.Particle[] frame = new ParticleSystem.Particle[Mathf.Max(ParticleCount, HoldCount)];
     private readonly ParticleSystem emitter;
     private readonly Material material;
 
@@ -63,7 +63,7 @@ internal sealed class SpatialBackchannelParticles
         main.playOnAwake = false;
         main.useUnscaledTime = true;
         main.simulationSpace = ParticleSystemSimulationSpace.Local;
-        main.maxParticles = HoldCount;
+        main.maxParticles = frame.Length;
         var emission = emitter.emission;
         emission.enabled = false;
 
@@ -136,24 +136,20 @@ internal sealed class SpatialBackchannelParticles
                 }
                 case ListeningCue.Acknowledge:
                 {
-                    // Warmth stays on the surfaces, never in the air. A front (wave.x) starts on the
-                    // walls and canopy the reclined listener can see and creeps down them toward the
-                    // seat; lights it has passed slide along the surface after it, and the nearer
-                    // ones stay lit, so the light ends pooled low around the listener.
-                    if (p.y >= 3.8f) continue;
-                    float seatDistance = new Vector2(p.x - Seat.x, p.z - Seat.z).magnitude;
-                    Vector3 toPool = AcknowledgePool - p;
-                    float distance = toPool.magnitude;
-                    float coverage = (1f - Mathf.SmoothStep(0f, 1f, (p.y - 2.6f) / 1.2f))
-                        * Mathf.SmoothStep(0f, 1f, (seatDistance - 0.35f) / 0.4f);
-                    float offset = (distance - wave.x + jitter) / wave.z;
-                    float band = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Abs(offset));
-                    float passed = Mathf.SmoothStep(0f, 1f, offset + 0.5f);
-                    float pooled = passed * (1f - Mathf.SmoothStep(0f, 1f, (distance - 1.2f) / 2.4f));
-                    intensity = coverage * wave.w * Mathf.Max(0.8f * band, pooled);
-                    position = p + anchor.Inward * (anchor.Clearance * 0.4f)
-                        + Vector3.ProjectOnPlane(toPool / Mathf.Max(distance, 0.01f), anchor.Inward) * (0.35f * passed);
-                    size = anchor.Size * 1.2f;
+                    // Carry the canopy light into view, easing to a stop before the listener.
+                    Vector3 ray = p - Listener;
+                    float depth = Vector3.Dot(ray, ReclinedGaze);
+                    if (depth < 1.9f || p.y < 1.4f) continue;
+                    Vector3 lateral = ray - ReclinedGaze * depth;
+                    float coverage = 1f - Mathf.SmoothStep(0f, 1f, (lateral.magnitude - 1.4f) / 2.0f);
+                    float delay = 0.55f * anchor.Phase;
+                    float travel = Mathf.SmoothStep(0f, 1f, (elapsed - delay) / 2.4f);
+                    Vector3 arrival = Listener + ReclinedGaze * (1.14f + anchor.Clearance)
+                        + lateral * 0.58f + anchor.Drift * 0.35f;
+                    position = Vector3.Lerp(p + anchor.Inward * 0.12f, arrival, travel);
+                    float rise = Mathf.SmoothStep(0f, 1f, (elapsed - delay) / 0.48f);
+                    intensity = coverage * wave.w * rise * (0.82f + 0.44f * travel);
+                    size = anchor.Size * Mathf.Lerp(1.15f, 0.78f, travel);
                     rotation = 0f;
                     color = new Color32(255, 208, 160, 255);
                     break;
@@ -171,10 +167,10 @@ internal sealed class SpatialBackchannelParticles
                         * anchor.FrontWeight;
                     float ripple = wave.w * (1f - Mathf.SmoothStep(0f, 1f, Mathf.Abs(wave.x - coordinate + jitter) / ContinueRippleWidth));
                     intensity = coverage * (0.20f * wave.z + 0.46f * ripple);
-                    Vector3 outward = fromListener / Mathf.Max(coordinate, 0.01f) * 0.16f;
+                    Vector3 outward = fromListener / Mathf.Max(coordinate, 0.01f) * 0.26f;
                     position = p + anchor.Inward * (anchor.Clearance * (0.62f + 0.16f * wave.z + 0.22f * ripple))
                         + Vector3.ProjectOnPlane(outward, anchor.Inward) * ripple + anchor.Drift * (0.2f * wave.z);
-                    size = anchor.Size;
+                    size = anchor.Size * 1.35f;
                     rotation = (anchor.Phase - 0.5f) * 20f;
                     break;
                 }
