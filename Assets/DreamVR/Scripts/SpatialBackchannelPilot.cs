@@ -29,6 +29,7 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
     [SerializeField] private Transform trackingOrigin;
     [SerializeField] private TrackedPoseDriver headPose;
     private bool tracking;
+    private bool listenerView;
     private GameObject standIn;
     private bool centered;
     private int previousButtons;
@@ -63,7 +64,7 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
 
         backchannel = gameObject.AddComponent<SpatialBackchannel>();
         backchannel.Configure(roomSurface, roomMesh.sharedMesh, particleShader);
-        showControls = Application.isEditor;
+        showControls = !XRSettings.isDeviceActive;
         // Cues run on the real-time clock, so the pilot must keep updating when its window loses focus.
         Application.runInBackground = true;
         if (XRSettings.isDeviceActive)
@@ -71,13 +72,22 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
         else
         {
             headPose.enabled = false;
-            headPose.transform.SetPositionAndRotation(
-                roomSurface.transform.TransformPoint(new Vector3(-0.24f, 1.64f, -4.66f)),
-                roomSurface.transform.rotation * Quaternion.Euler(1.389f, 4.071f, 0f));
-            if (showListenerStandIn) BuildListenerStandIn();
+            SetDesktopView(true);
         }
 
         PreviewOrMark(ListeningCue.Hold);
+    }
+
+    private void SetDesktopView(bool listener)
+    {
+        listenerView = listener;
+        var room = roomSurface.transform;
+        var position = listener ? SpatialBackchannelParticles.Listener : new Vector3(-0.24f, 1.64f, -4.66f);
+        var rotation = listener ? Quaternion.Euler(-50f, 0f, 0f) : Quaternion.Euler(1.389f, 4.071f, 0f);
+        headPose.transform.SetPositionAndRotation(room.TransformPoint(position), room.rotation * rotation);
+        headPose.GetComponent<Camera>().fieldOfView = listener ? 90f : 49f;
+        if (!listener && showListenerStandIn && standIn == null) BuildListenerStandIn();
+        if (standIn != null) standIn.SetActive(!listener);
     }
 
     private void StartHeadTracking()
@@ -192,6 +202,9 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
         if (keyboard != null)
         {
             if (keyboard.tabKey.wasPressedThisFrame) showControls = !showControls;
+            if (!tracking && keyboard.vKey.wasPressedThisFrame &&
+                (!TryGetComponent<SpatialBackchannelRecorder>(out var capture) || !capture.Running))
+                SetDesktopView(!listenerView);
             if (tracking && keyboard.cKey.wasPressedThisFrame) CenterListener();
             if (keyboard.rKey.wasPressedThisFrame) BeginRecording();
             if (keyboard.digit1Key.wasPressedThisFrame) PreviewOrMark(ListeningCue.Continue);
@@ -237,6 +250,7 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
         Stop();
         if (!TryGetComponent<SpatialBackchannelRecorder>(out var recorder))
             recorder = gameObject.AddComponent<SpatialBackchannelRecorder>();
+        if (!tracking) SetDesktopView(false);
         recorder.Record(roomSurface.transform);
         status = "Recording each cue to Recordings/Backchannel.";
     }
@@ -341,7 +355,7 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
         if (!showControls || backchannel == null)
             return;
 
-        GUILayout.BeginArea(new Rect(16, 16, 380, 250), GUI.skin.box);
+        GUILayout.BeginArea(new Rect(16, 16, Mathf.Min(400, Screen.width - 32), 270), GUI.skin.box);
         GUILayout.Label("DREAMWORK / SPATIAL BACKCHANNEL PILOT");
         GUILayout.Label(status);
         GUILayout.Label($"Opportunities: {times.Count}    Shuffle seed: {seed}");
@@ -358,10 +372,10 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
         GUILayout.BeginHorizontal();
         bool previousGuiState = GUI.enabled;
         GUI.enabled = previousGuiState && (mode == Mode.Ready || mode == Mode.Recording);
-        if (GUILayout.Button("1 Continue")) PreviewOrMark(ListeningCue.Continue);
-        if (GUILayout.Button("2 Notice")) PreviewOrMark(ListeningCue.Notice);
-        if (GUILayout.Button("3 Acknowledge")) PreviewOrMark(ListeningCue.Acknowledge);
-        if (GUILayout.Button("4 Hold")) PreviewOrMark(ListeningCue.Hold);
+        if (GUILayout.Button("1 Continue", GUILayout.Height(34))) PreviewOrMark(ListeningCue.Continue);
+        if (GUILayout.Button("2 Notice", GUILayout.Height(34))) PreviewOrMark(ListeningCue.Notice);
+        if (GUILayout.Button("3 Acknowledge", GUILayout.Height(34))) PreviewOrMark(ListeningCue.Acknowledge);
+        if (GUILayout.Button("4 Hold", GUILayout.Height(34))) PreviewOrMark(ListeningCue.Hold);
         GUI.enabled = previousGuiState;
         GUILayout.EndHorizontal();
         if (GUILayout.Button("Hide controls [Tab]")) showControls = false;

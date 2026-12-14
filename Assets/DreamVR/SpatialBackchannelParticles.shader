@@ -60,8 +60,9 @@ Shader "DreamWork/Spatial Backchannel Particles"
             {
                 if (_CueShape < 0.5)
                 {
-                    float2 bead = p * float2(1.18, 2.12);
-                    return 1.0 - smoothstep(0.02, 1.0, dot(bead, bead));
+                    float r2 = dot(p, p);
+                    half haze = saturate(1.0 - r2);
+                    return haze * haze;
                 }
                 if (_CueShape > 2.5)
                 {

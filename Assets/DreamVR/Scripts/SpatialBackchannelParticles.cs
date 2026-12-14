@@ -6,6 +6,7 @@ using Object = UnityEngine.Object;
 internal sealed class SpatialBackchannelParticles
 {
     private const int ParticleCount = 1350;
+    private const int HoldCount = 3200;
     private static readonly int ShapeProperty = Shader.PropertyToID("_CueShape");
     private const float ContinueRippleWidth = 0.9f;
     // Centre of the seat mound, and the head of someone reclined in its hollow against the raised
@@ -29,13 +30,29 @@ internal sealed class SpatialBackchannelParticles
     }
 
     private readonly Anchor[] anchors = new Anchor[ParticleCount];
-    private readonly ParticleSystem.Particle[] frame = new ParticleSystem.Particle[ParticleCount];
+    private readonly Anchor[] holdAnchors = new Anchor[HoldCount];
+    private readonly ParticleSystem.Particle[] frame = new ParticleSystem.Particle[HoldCount];
     private readonly ParticleSystem emitter;
     private readonly Material material;
 
     public SpatialBackchannelParticles(Transform room, Mesh mesh, Shader shader)
     {
-        SampleRoom(mesh);
+        SampleRoom(mesh, anchors, 36);
+        SampleRoom(mesh, holdAnchors, 73, 0.95f);
+        // Distribute the quiet cue through the interior, leaving space around the headset.
+        var centre = new Vector3(0.18f, 1.95f, 0.13f);
+        var random = new System.Random(74);
+        for (int i = 0; i < holdAnchors.Length; i++)
+        {
+            ref Anchor dust = ref holdAnchors[i];
+            // A deep peripheral band keeps the central viewing volume open.
+            float radius = Mathf.Lerp(0.63f, 0.96f, Mathf.Sqrt(Range(random, 0f, 1f)));
+            dust.Position = Vector3.Lerp(centre, dust.Position, radius);
+            Vector3 direction = (dust.Position - Listener).normalized;
+            float focus = Mathf.Max(direction.z, Vector3.Dot(direction, (NoticeGaze - Listener).normalized));
+            dust.FrontWeight = 1f - 0.70f * Mathf.SmoothStep(0f, 1f, (focus - 0.76f) / 0.22f);
+            dust.Size *= Mathf.Lerp(1.08f, 1.33f, radius);
+        }
 
         var root = new GameObject("Floating Surface Particles");
         root.SetActive(false);
@@ -46,7 +63,7 @@ internal sealed class SpatialBackchannelParticles
         main.playOnAwake = false;
         main.useUnscaledTime = true;
         main.simulationSpace = ParticleSystemSimulationSpace.Local;
-        main.maxParticles = ParticleCount;
+        main.maxParticles = HoldCount;
         var emission = emitter.emission;
         emission.enabled = false;
 
@@ -68,9 +85,10 @@ internal sealed class SpatialBackchannelParticles
     public void Draw(ListeningCue cue, Vector4 wave, float elapsed)
     {
         int count = 0;
-        for (int i = 0; i < anchors.Length; i++)
+        var points = cue == ListeningCue.Hold ? holdAnchors : anchors;
+        for (int i = 0; i < points.Length; i++)
         {
-            Anchor anchor = anchors[i];
+            ref readonly Anchor anchor = ref points[i];
             Vector3 p = anchor.Position;
             float jitter = (anchor.Phase - 0.5f) * 0.26f;
             if (cue != ListeningCue.Acknowledge && anchor.FrontWeight <= 0f) continue;
@@ -84,22 +102,15 @@ internal sealed class SpatialBackchannelParticles
             {
                 case ListeningCue.Hold:
                 {
-                    // Unhurried waiting: lights on the walls and canopy the reclined listener can see
-                    // drift at ease while they find the words.
-                    if (anchor.Phase >= 0.60f || p.y <= 1.2f) continue;
-                    float rise = wave.x;
-                    float coverage = Mathf.SmoothStep(0f, 1f, (p.y - 1.2f) / 0.8f)
-                        * anchor.FrontWeight;
-                    // Nothing hurries: each particle wanders along the surface on its own seven-second
-                    // sway and bobs a little, like dust in still air.
                     float angle = anchor.Phase * 2f * Mathf.PI;
-                    float wander = Mathf.Sin(elapsed * 0.9f + angle);
-                    float bob = Mathf.Sin(elapsed * 0.6f + angle * 3f);
-                    intensity = coverage * wave.w * (0.60f + 0.08f * bob);
-                    position = p + anchor.Inward * (anchor.Clearance * (0.60f + 0.20f * rise))
-                        + anchor.Drift * (0.6f * wander) + Vector3.up * (0.05f * bob);
-                    size = anchor.Size * 1.25f;
-                    rotation = (anchor.Phase - 0.5f) * 7f;
+                    float t = elapsed * (0.38f + 0.64f * anchor.Clearance);
+                    float wander = Mathf.Sin(t + angle);
+                    float bob = Mathf.Sin(t * 0.77f + angle * 3f);
+                    intensity = anchor.FrontWeight * wave.w * (0.39f + 0.06f * bob);
+                    position = p + anchor.Drift * (0.45f * wander) + Vector3.up * (0.075f * bob)
+                        + anchor.Inward * (0.10f * Mathf.Cos(t * 0.61f + angle));
+                    size = anchor.Size;
+                    rotation = 0f;
                     break;
                 }
                 case ListeningCue.Notice:
@@ -108,9 +119,9 @@ internal sealed class SpatialBackchannelParticles
                     // toward the listener, which read as looming.
                     // It starts where the reclined listener is looking, on the canopy ahead and above,
                     // and spreads from there over the upper walls, so all of it happens in view.
-                    if (p.y <= 1f) continue;
+                    if (p.y <= 0.7f) continue;
                     float distance = (NoticeGaze - p).magnitude;
-                    float coverage = Mathf.SmoothStep(0f, 1f, (p.y - 1.0f) / 0.8f)
+                    float coverage = Mathf.SmoothStep(0f, 1f, (p.y - 0.7f) / 0.8f)
                         * anchor.FrontWeight;
                     float offset = (wave.x - distance + jitter) / wave.z;
                     float band = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Abs(offset));
@@ -118,7 +129,7 @@ internal sealed class SpatialBackchannelParticles
                     intensity = coverage * wave.w * Mathf.Max(0.9f * band, 0.5f * lifted);
                     position = p + anchor.Inward * (anchor.Clearance * (0.75f + 0.20f * lifted))
                         + Vector3.ProjectOnPlane(Vector3.up, anchor.Inward) * (0.22f * lifted);
-                    size = anchor.Size * Mathf.Lerp(1.3f, 2.0f, lifted);
+                    size = anchor.Size * Mathf.Lerp(1.05f, 1.35f, lifted);
                     rotation = 0f;
                     color = new Color32(255, 224, 186, 255);
                     break;
@@ -200,7 +211,7 @@ internal sealed class SpatialBackchannelParticles
         Object.Destroy(material);
     }
 
-    private void SampleRoom(Mesh mesh)
+    private static void SampleRoom(Mesh mesh, Anchor[] anchors, int seed, float minHeight = float.NegativeInfinity)
     {
         Vector3[] vertices = mesh.vertices;
         Vector3[] normals = mesh.normals;
@@ -213,12 +224,13 @@ internal sealed class SpatialBackchannelParticles
             Vector3 a = vertices[triangles[index]];
             Vector3 b = vertices[triangles[index + 1]];
             Vector3 c = vertices[triangles[index + 2]];
-            totalArea += 0.5f * Vector3.Cross(b - a, c - a).magnitude;
+            if ((a.y + b.y + c.y) / 3f >= minHeight)
+                totalArea += 0.5f * Vector3.Cross(b - a, c - a).magnitude;
             areas[i] = totalArea;
         }
 
         // Stratify by triangle area so the dense folds in the room mesh do not attract more particles.
-        var random = new System.Random(36);
+        var random = new System.Random(seed);
         for (int i = 0; i < anchors.Length; i++)
         {
             float sample = (i + Range(random, 0.001f, 0.999f)) / anchors.Length * totalArea;

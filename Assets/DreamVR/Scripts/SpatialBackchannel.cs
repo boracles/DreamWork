@@ -93,7 +93,7 @@ public sealed class SpatialBackchannel : MonoBehaviour
             float opening = 1f - Mathf.Pow(1f - Mathf.Clamp01(progress / 0.48f), 2f);
             float fade = Mathf.SmoothStep(0f, 1f, progress / 0.12f)
                 * (1f - Mathf.SmoothStep(0f, 1f, (progress - 0.58f) / 0.42f));
-            wave = new Vector4(Mathf.Lerp(0.2f, 6.6f, opening), (float)cue, 1.5f, fade);
+            wave = new Vector4(Mathf.Lerp(0.2f, 8.2f, opening), (float)cue, 2.1f, fade);
         }
         else
         {
