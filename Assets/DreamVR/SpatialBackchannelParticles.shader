@@ -53,6 +53,13 @@ Shader "DreamWork/Spatial Backchannel Particles"
                 output.uv = input.uv;
                 output.color = input.color;
                 output.proximity = smoothstep(0.45, 1.25, distance(positionWS, GetCameraPositionWS()));
+                if (_CueShape < 0.5)
+                {
+                    // Hold: keep the current view clear, including when the listener turns.
+                    float2 ndc = output.positionCS.xy / max(output.positionCS.w, 0.0001);
+                    float edge = smoothstep(0.12, 0.96, length(ndc));
+                    output.color.a *= lerp(0.32, 0.74, edge);
+                }
                 return output;
             }
 
