@@ -6,7 +6,7 @@ using Object = UnityEngine.Object;
 internal sealed class SpatialBackchannelParticles
 {
     private const int ParticleCount = 1350;
-    private const int HoldCount = 1400;
+    private const int HoldCount = 1250;
     private static readonly int ShapeProperty = Shader.PropertyToID("_CueShape");
     private const float ContinueRippleWidth = 1.4f;
     // Centre of the seat mound, and the head of someone reclined in its hollow against the raised
