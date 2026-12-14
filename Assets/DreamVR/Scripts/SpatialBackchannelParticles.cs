@@ -6,7 +6,7 @@ using Object = UnityEngine.Object;
 internal sealed class SpatialBackchannelParticles
 {
     private const int ParticleCount = 1350;
-    private const int HoldCount = 1250;
+    private const int HoldCount = 900;
     private static readonly int ShapeProperty = Shader.PropertyToID("_CueShape");
     private const float ContinueRippleWidth = 1.4f;
     // Centre of the seat mound, and the head of someone reclined in its hollow against the raised
@@ -15,6 +15,8 @@ internal sealed class SpatialBackchannelParticles
     // Where a gaze about 50 degrees above the horizon from the reclined head meets the canopy.
     private static readonly Vector3 NoticeGaze = new Vector3(0.18f, 3.6f, 2.4f);
     public static readonly Vector3 Listener =new Vector3(0.18f, 0.94f, 0.13f);
+
+    private static readonly Vector3 AcknowledgePool = new Vector3(0.18f, 0.5f, 0.65f);
 
     private struct Anchor
     {
@@ -28,14 +30,21 @@ internal sealed class SpatialBackchannelParticles
         public float FrontWeight;
     }
 
+    // SpatialBackchannelRoom has 99 latitude rings between two poles.
+    private const int Columns = 144;
+    private const int Rows = 99;
+    private readonly Vector3[] shell;
     private readonly Anchor[] anchors = new Anchor[ParticleCount];
     private readonly Anchor[] holdAnchors = new Anchor[HoldCount];
-    private readonly ParticleSystem.Particle[] frame = new ParticleSystem.Particle[Mathf.Max(ParticleCount, HoldCount)];
+    private const int EmbraceCount = 810;
+    private readonly ParticleSystem.Particle[] frame = new ParticleSystem.Particle[Mathf.Max(ParticleCount + EmbraceCount, HoldCount)];
     private readonly ParticleSystem emitter;
     private readonly Material material;
 
     public SpatialBackchannelParticles(Transform room, Mesh mesh, Shader shader)
     {
+        if (mesh.vertexCount == Rows * Columns + 2)
+            shell = mesh.vertices;
         SampleRoom(mesh, anchors, 36);
         SampleRoom(mesh, holdAnchors, 73, 0.95f);
         // Distribute the quiet cue through the interior, leaving space around the headset.
@@ -85,9 +94,12 @@ internal sealed class SpatialBackchannelParticles
     {
         int count = 0;
         var points = cue == ListeningCue.Hold ? holdAnchors : anchors;
-        for (int i = 0; i < points.Length; i++)
+        // Reuse the surface samples occupied by the moving flecks for the early wall light.
+        bool showWalls = cue == ListeningCue.Acknowledge && wave.z > -2.8f;
+        int total = points.Length + (showWalls && shell != null ? EmbraceCount : 0);
+        for (int i = 0; i < total; i++)
         {
-            ref readonly Anchor anchor = ref points[i];
+            ref readonly Anchor anchor = ref points[i < points.Length ? i : i - points.Length];
             Vector3 p = anchor.Position;
             float jitter = (anchor.Phase - 0.5f) * 0.26f;
             if (cue != ListeningCue.Acknowledge && anchor.FrontWeight <= 0f) continue;
@@ -135,23 +147,66 @@ internal sealed class SpatialBackchannelParticles
                 }
                 case ListeningCue.Acknowledge:
                 {
-                    // Two rising arcs cradle the shoulders. Lower lights stay under the arms.
-                    if (i >= 520) continue;
-                    float side = (i & 1) == 0 ? -1f : 1f;
-                    float along = (anchor.Clearance - 0.16f) / 0.51f;
-                    float reach = anchor.Phase;
-                    float lift = Mathf.SmoothStep(0f, 1f, (elapsed - 0.18f - 0.52f * along) / 2.35f);
-                    float arc = 0.34f + reach * (0.68f + 1.55f * lift);
-                    float width = 1.16f + 0.17f * along;
-                    float height = 0.87f + 0.22f * along;
-                    position = Seat + new Vector3(
-                        side * width * Mathf.Sin(arc),
-                        0.43f + 0.14f * lift + height * (1f - Mathf.Cos(arc)),
-                        -0.66f + 2.22f * along)
-                        + anchor.Drift * (0.48f + 0.36f * lift);
-                    float rise = Mathf.SmoothStep(0f, 1f, (elapsed - 0.42f * along) / 0.75f);
-                    intensity = wave.w * rise * (0.72f + 0.28f * reach);
-                    size = anchor.Size * 0.92f;
+                    if (showWalls && (i >= ParticleCount || ((shell == null || i >= EmbraceCount) && p.y >= 2.2f)))
+                    {
+                        // Illuminate fixed points on the curved shell in succession, never in free fall.
+                        if (p.y < 0.65f) continue;
+                        float level = p.y - 0.34f * new Vector2(p.x, p.z).magnitude;
+                        float gap = Mathf.Abs(level + 2f * jitter - wave.z);
+                        float glow = 1f - Mathf.SmoothStep(0f, 1f, gap / 1.32f);
+                        intensity = wave.w * glow * 0.86f * Mathf.SmoothStep(0f, 1f, (p.y - 0.65f) / 0.9f);
+                        position = p + anchor.Inward * 0.085f;
+                        size = anchor.Size * 1.85f;
+                        rotation = 0f;
+                        color = new Color32(255, 208, 160, 255);
+                        break;
+                    }
+                    if (shell != null && i < EmbraceCount)
+                    {
+                        // Stagger the streams so the walls still glow when the first flecks rise.
+                        float side = (i & 1) == 0 ? -1f : 1f;
+                        float layer = (anchor.Clearance - 0.16f) / 0.51f;
+                        float spread = Mathf.Repeat(i * 0.618034f, 1f);
+                        float t = elapsed - 2.52f * anchor.Phase;
+                        if (t < 0f) continue;
+                        float travel = 2.15f + 0.38f * layer;
+                        float progress = Mathf.Clamp01(t / travel);
+                        float lift = Mathf.SmoothStep(0f, 1f, (t - travel + 0.19f) / 1.06f);
+                        float column = 36f - side * (3f + 25f * spread);
+                        // Begin on the lower walls, leaving the overhead view clear.
+                        float row = Mathf.Lerp(50f + 10f * layer, 10f + 3f * spread, progress);
+                        Vector3 surface = ShellPoint(row, column);
+                        Vector3 inward = (new Vector3(0f, 1.55f, 0f) - surface).normalized;
+                        Vector3 path = surface + inward * (0.12f + 0.46f * layer);
+                        float settle = Mathf.SmoothStep(0f, 1f, (t - travel - 0.28f) / 2.1f);
+                        float reach = spread + 0.38f * settle;
+                        Vector3 embrace = Listener + new Vector3(
+                            side * (0.14f + 1.27f * Mathf.Sin(1.85f * reach)),
+                            0.22f + 1.18f * layer + 0.26f * (anchor.Phase - settle),
+                            1.95f - 1.68f * reach + 0.38f * (layer - 0.5f));
+                        position = Vector3.Lerp(path, embrace, lift) + anchor.Drift * (0.24f + 1.24f * lift);
+                        float visible = Mathf.SmoothStep(0f, 1f, t / 0.72f);
+                        intensity = visible * wave.w * Mathf.Lerp(0.34f, 0.45f, lift);
+                        size = anchor.Size * Mathf.Lerp(1.32f, 1.06f, lift);
+                        rotation = 0f;
+                        color = new Color32(255, 208, 160, 255);
+                        break;
+                    }
+                    // Keep a layer of warmth on the floor around the seat.
+                    if (p.y >= 2.2f) continue;
+                    float seatDistance = new Vector2(p.x - Seat.x, p.z - Seat.z).magnitude;
+                    Vector3 toPool = AcknowledgePool - p;
+                    float distance = toPool.magnitude;
+                    float coverage = (1f - Mathf.SmoothStep(0f, 1f, (p.y - 1.2f) / 1f))
+                        * Mathf.SmoothStep(0f, 1f, (seatDistance - 0.35f) / 0.4f);
+                    float offset = (distance - wave.x + jitter) / 0.9f;
+                    float band = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Abs(offset));
+                    float passed = Mathf.SmoothStep(0f, 1f, offset + 0.5f);
+                    float pooled = passed * (1f - Mathf.SmoothStep(0f, 1f, (distance - 1.2f) / 2.4f));
+                    intensity = coverage * wave.w * Mathf.Max(0.8f * band, pooled);
+                    position = p + anchor.Inward * (anchor.Clearance * 0.4f)
+                        + Vector3.ProjectOnPlane(toPool / Mathf.Max(distance, 0.01f), anchor.Inward) * (0.35f * passed);
+                    size = anchor.Size * 2.0f;
                     rotation = 0f;
                     color = new Color32(255, 208, 160, 255);
                     break;
@@ -194,6 +249,16 @@ internal sealed class SpatialBackchannelParticles
             };
         }
         emitter.SetParticles(frame, count);
+    }
+
+    private Vector3 ShellPoint(float row, float column)
+    {
+        int r = (int)row;
+        int c = (int)column;
+        int start = 1 + (r - 1) * Columns + c;
+        int next = start + Columns;
+        return Vector3.Lerp(Vector3.Lerp(shell[start], shell[start + 1], column - c),
+            Vector3.Lerp(shell[next], shell[next + 1], column - c), row - r);
     }
 
     public void Clear()

@@ -47,7 +47,7 @@ public sealed class SpatialBackchannelRecorder : MonoBehaviour
         {
             (ListeningCue.Continue, 6.0f),
             (ListeningCue.Notice, 2.0f),
-            (ListeningCue.Acknowledge, 4.8f),
+            (ListeningCue.Acknowledge, SpatialBackchannel.MaximumOneShotDuration + 0.4f),
             (ListeningCue.Hold, 6.0f)
         };
         var times = new StringBuilder();

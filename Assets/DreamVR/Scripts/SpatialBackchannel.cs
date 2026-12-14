@@ -2,7 +2,7 @@ using UnityEngine;
 
 public sealed class SpatialBackchannel : MonoBehaviour
 {
-    public const float MaximumOneShotDuration = 4.4f;
+    public const float MaximumOneShotDuration = 6.8f;
     private const float ContinueCycleDuration = 2.8f;
     private const float ContinueRippleDuration = 2.0f;
     public static readonly int CueProperty = Shader.PropertyToID("_ListeningCue");
@@ -97,15 +97,15 @@ public sealed class SpatialBackchannel : MonoBehaviour
         }
         else
         {
-            // Light the seat first, then lift both sides and let the embrace settle.
-            float progress = elapsed / duration;
-            float lift = Mathf.SmoothStep(0f, 1f, (elapsed - 0.18f) / 2.6f);
-            float first = (elapsed - 2.85f) / 0.20f;
-            float second = (elapsed - 3.35f) / 0.20f;
+            // Carry the wall light into the floor, then hold it through the last lift.
+            float front = Mathf.Lerp(5.6f, 0.5f, Mathf.SmoothStep(0f, 1f, elapsed / 3.6f));
+            float first = (elapsed - 3.55f) / 0.38f;
+            float second = (elapsed - 4.65f) / 0.42f;
             float beat = Mathf.Max(Mathf.Exp(-first * first), 0.8f * Mathf.Exp(-second * second));
-            float fade = Mathf.SmoothStep(0f, 1f, progress / 0.26f)
-                * (1f - Mathf.SmoothStep(0f, 1f, (progress - 0.72f) / 0.28f));
-            wave = new Vector4(lift, (float)cue, 0f, fade * (0.80f + 0.20f * beat));
+            float fade = Mathf.SmoothStep(0f, 1f, elapsed / 0.45f)
+                * (1f - Mathf.SmoothStep(0f, 1f, (elapsed - 5.45f) / 1.35f));
+            float wallFront = 4.2f - 1.97f * elapsed;
+            wave = new Vector4(front, (float)cue, wallFront, fade * (0.80f + 0.20f * beat));
         }
 
         SetCue(wave);
