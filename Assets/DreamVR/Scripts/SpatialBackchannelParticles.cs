@@ -142,7 +142,7 @@ internal sealed class SpatialBackchannelParticles
                     intensity = coverage * wave.w * Mathf.Max(0.8f * band, pooled);
                     position = p + anchor.Inward * (anchor.Clearance * 0.4f)
                         + Vector3.ProjectOnPlane(toPool / Mathf.Max(distance, 0.01f), anchor.Inward) * (0.35f * passed);
-                    size = anchor.Size * 2.0f;
+                    size = anchor.Size * 1.2f;
                     rotation = 0f;
                     color = new Color32(255, 208, 160, 255);
                     break;

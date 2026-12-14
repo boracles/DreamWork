@@ -166,6 +166,38 @@ MonoBehaviour:
   roomSurface: {fileID: 1233383841}
   particleShader: {fileID: 4800000, guid: f172ebd55a924c30a2c1729cd3cbaa09, type: 3}
   seed: 36
+  showListenerStandIn: 1
+  trackingOrigin: {fileID: 375220180}
+  headPose: {fileID: 375220178}
+--- !u!1 &375220179
+GameObject:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 375220180}
+  m_Layer: 0
+  m_Name: XR Player
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &375220180
+Transform:
+  m_GameObject: {fileID: 375220179}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.18, y: 0.94, z: 0.13}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 375220177}
+  m_Father: {fileID: 0}
+--- !u!114 &375220178
+MonoBehaviour:
+  m_GameObject: {fileID: 375220174}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5a2a9c34df4095f47b9ca8f975175f5b, type: 3}
+  m_Device: 0
+  m_PoseSource: 2
+  m_TrackingType: 0
+  m_UpdateType: 0
+  m_UseRelativeTransform: 0
 --- !u!1 &375220174
 GameObject:
   m_ObjectHideFlags: 0
@@ -177,8 +209,9 @@ GameObject:
   - component: {fileID: 375220177}
   - component: {fileID: 375220176}
   - component: {fileID: 375220175}
+  - component: {fileID: 375220178}
   m_Layer: 0
-  m_Name: Participant View
+  m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -251,12 +284,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 375220174}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.012111787, y: 0.035520267, z: -0.00043051725, w: 0.9992955}
-  m_LocalPosition: {x: -0.24, y: 1.64, z: -4.66}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 375220180}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1233383839
 GameObject:
@@ -412,5 +445,5 @@ SceneRoots:
   m_Roots:
   - {fileID: 1001}
   - {fileID: 1233383843}
-  - {fileID: 375220177}
+  - {fileID: 375220180}
   - {fileID: 91460002}

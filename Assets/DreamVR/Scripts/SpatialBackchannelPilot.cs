@@ -26,13 +26,24 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
     private int nextSlot;
     private string status = "Load the sample or mark your own story beats.";
     private bool showControls;
-    private Transform trackingOrigin;
+    [SerializeField] private Transform trackingOrigin;
+    [SerializeField] private TrackedPoseDriver headPose;
+    private bool tracking;
     private GameObject standIn;
     private bool centered;
     private int previousButtons;
 
     private void Awake()
     {
+        if (headPose == null && Camera.main != null)
+            headPose = Camera.main.GetComponent<TrackedPoseDriver>();
+        if (headPose == null || headPose.transform.parent == null)
+        {
+            Debug.LogError("[BackchannelPilot] XR Player needs a tracked Main Camera.", this);
+            enabled = false;
+            return;
+        }
+        if (trackingOrigin == null) trackingOrigin = headPose.transform.parent;
         if (roomSurface == null || roomSurface.sharedMaterial == null ||
             !roomSurface.sharedMaterial.HasProperty(SpatialBackchannel.CueProperty))
         {
@@ -57,24 +68,25 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
         Application.runInBackground = true;
         if (XRSettings.isDeviceActive)
             StartHeadTracking();
-        else if (showListenerStandIn)
-            BuildListenerStandIn();
+        else
+        {
+            headPose.enabled = false;
+            headPose.transform.SetPositionAndRotation(
+                roomSurface.transform.TransformPoint(new Vector3(-0.24f, 1.64f, -4.66f)),
+                roomSurface.transform.rotation * Quaternion.Euler(1.389f, 4.071f, 0f));
+            if (showListenerStandIn) BuildListenerStandIn();
+        }
 
         PreviewOrMark(ListeningCue.Hold);
     }
 
     private void StartHeadTracking()
     {
-        var view = Camera.main;
-        if (view == null) return;
         if (standIn != null) standIn.SetActive(false);
         showControls = false;
-        trackingOrigin = new GameObject("Listener XR Origin").transform;
-        trackingOrigin.SetParent(roomSurface.transform, false);
-        trackingOrigin.localPosition = SpatialBackchannelParticles.Listener;
-        view.transform.SetParent(trackingOrigin, false);
-        view.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-        view.gameObject.AddComponent<TrackedPoseDriver>();
+        tracking = true;
+        headPose.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        headPose.enabled = true;
         CenterListener();
     }
 
@@ -86,7 +98,8 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
             return;
 
         // Cancel the initial tracking-space offset once, preserving real head movement and pitch.
-        trackingOrigin.localPosition = SpatialBackchannelParticles.Listener - eye;
+        trackingOrigin.position = roomSurface.transform.TransformPoint(SpatialBackchannelParticles.Listener)
+            - trackingOrigin.TransformVector(eye);
         centered = true;
     }
 
@@ -173,13 +186,13 @@ public sealed class SpatialBackchannelPilot : MonoBehaviour
 
     private void Update()
     {
-        if (trackingOrigin == null && XRSettings.isDeviceActive) StartHeadTracking();
-        if (trackingOrigin != null) UpdateTouch();
+        if (!tracking && XRSettings.isDeviceActive) StartHeadTracking();
+        if (tracking) UpdateTouch();
         var keyboard = Keyboard.current;
         if (keyboard != null)
         {
             if (keyboard.tabKey.wasPressedThisFrame) showControls = !showControls;
-            if (trackingOrigin != null && keyboard.cKey.wasPressedThisFrame) CenterListener();
+            if (tracking && keyboard.cKey.wasPressedThisFrame) CenterListener();
             if (keyboard.rKey.wasPressedThisFrame) BeginRecording();
             if (keyboard.digit1Key.wasPressedThisFrame) PreviewOrMark(ListeningCue.Continue);
             if (keyboard.digit2Key.wasPressedThisFrame) PreviewOrMark(ListeningCue.Notice);
